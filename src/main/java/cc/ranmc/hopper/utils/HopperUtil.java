@@ -90,13 +90,19 @@ public class HopperUtil {
     public static void hopper(Location location) {
         Chunk chunk = location.getChunk();
         String name = location.getWorld().getName() + chunk.getX() + "x" + chunk.getZ();
-        if (plugin.getLockList().contains(name)) {
-            return;
-        } else {
+        int coolDown = plugin.getConfig().getInt("cool-down", 1);
+        if (coolDown > 0) {
+            if (plugin.getLockList().contains(name)) {
+                return;
+            }
             plugin.getLockList().add(name);
+            long delay = coolDown * 20L;
             if (plugin.isFolia()) {
                 Bukkit.getGlobalRegionScheduler().runDelayed(plugin, task ->
-                        plugin.getLockList().remove(name), 20);
+                        plugin.getLockList().remove(name), delay);
+            } else {
+                Bukkit.getScheduler().runTaskLater(plugin, () ->
+                        plugin.getLockList().remove(name), delay);
             }
         }
         hopperAddItem(location, name);
@@ -107,7 +113,6 @@ public class HopperUtil {
      */
     private static void hopperAddItem(Location location, String name) {
         location.getWorld().getChunkAtAsync(location).thenAccept(chunk -> {
-            if (!plugin.isFolia()) plugin.getLockList().remove(name);
             if (!plugin.isEnable() || !chunk.isLoaded() || plugin.getDataYml().getString(name) == null) return;
             Entity[] entities = chunk.getEntities();
             String[] xyz = Objects.requireNonNull(plugin.getDataYml().getString(name)).split("x");

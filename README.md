@@ -54,6 +54,9 @@ block: true      # 方块被破坏后收集
 grow: true       # 作物生长后收集
 explode: true    # 爆炸破坏方块后收集
 
+# 同区块收集冷却（秒）
+cool-down: 1     # 每次收集后多久内不再触发，0 关闭
+
 # 禁用世界
 disable-world:
   - world_nether

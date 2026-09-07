@@ -15,6 +15,11 @@ grow: true
 # 爆炸破坏方块后收集
 explode: true
 
+# 同区块收集冷却（秒）
+# 同一区块每次触发收集后，在此时间内不再重复收集
+# 设置为 0 关闭冷却
+cool-down: 1
+
 # 关闭区块漏斗世界
 disable-world:
   - world_nether
