@@ -132,7 +132,7 @@ public class HopperUtil {
                                 inventory.addItem(item.getItemStack());
                                 entity.remove();
                             } else {
-                                entity.teleportAsync(hopper.getLocation().add(0, 1, 0));
+                                entity.teleportAsync(hopper.getLocation().add(0.5, 1.1, 0.5));
                             }
                         }
                     }
