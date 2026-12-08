@@ -30,7 +30,8 @@ public class HopperUtil {
             Material.REDSTONE_WIRE,
             Material.REDSTONE_TORCH,
             Material.REDSTONE_WALL_TORCH,
-            Material.REPEATER);
+            Material.REPEATER,
+            Material.NOTE_BLOCK);
 
     public static String getKey(Hopper hopper) {
         return hopper.getWorld().getName() + hopper.getChunk().getX() + "x" + hopper.getChunk().getZ();
